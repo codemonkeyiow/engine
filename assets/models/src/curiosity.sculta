@@ -1,0 +1,58 @@
+# Curiosity / MSL, meters, Z-up.
+# Published envelope: 2.9 m long, 2.7 m wide, 2.2 m high.
+# Six wheels, 0.50 m diameter. Belly 0.60 m off the ground. Arm shown stowed.
+# Nose is -Y so glTF export (x, z, -y) faces +Z. Wheel bottoms sit on Z=0.
+
+_wheel = cyl(0.25, 0.40, segs=28, axis=x) | smooth(45) | mat("wheel", color=(0.14, 0.13, 0.12), metallic=0.2, roughness=0.68)
+inst(_wheel, at=[(1.15,-1.20,0.25),(1.15,0.22,0.25),(1.15,1.20,0.25),(-1.15,-1.20,0.25),(-1.15,0.22,0.25),(-1.15,1.20,0.25)], name="wheel")
+
+_hub = cyl(0.09, 0.46, segs=16, axis=x) | mat("hub", color=(0.55, 0.56, 0.58), metallic=0.82, roughness=0.28)
+inst(_hub, at=[(1.15,-1.20,0.25),(1.15,0.22,0.25),(1.15,1.20,0.25),(-1.15,-1.20,0.25),(-1.15,0.22,0.25),(-1.15,1.20,0.25)], name="hub")
+
+_cleat = box(0.34, 0.028, 0.03, at=(0, 0, 0.248)) | mat("cleat", color=(0.10, 0.10, 0.10), roughness=0.75)
+inst(_cleat, at=[(1.15,-1.20,0.25) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_fr")
+inst(_cleat, at=[(1.15,0.22,0.25) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_mr")
+inst(_cleat, at=[(1.15,1.20,0.25) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_rr")
+inst(_cleat, at=[(-1.15,-1.20,0.25) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_fl")
+inst(_cleat, at=[(-1.15,0.22,0.25) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_ml")
+inst(_cleat, at=[(-1.15,1.20,0.25) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_rl")
+
+chassis = box(1.50, 1.46, 0.52) | move(0, -0.06, 0.86) | mat("body", color=(0.90, 0.90, 0.88), roughness=0.42)
+deck = box(1.66, 1.58, 0.08) | move(0, -0.04, 1.16) | mat("deck", color=(0.84, 0.85, 0.86), roughness=0.38)
+belly = box(1.20, 1.10, 0.06) | move(0, -0.04, 0.63) | mat("belly", color=(0.78, 0.79, 0.80), metallic=0.3, roughness=0.45)
+
+diff = tube([(-0.80,-0.08,1.04),(0.80,-0.08,1.04)], r=0.035) | mat("link", color=(0.66, 0.68, 0.70), metallic=0.78, roughness=0.32)
+rocker_fr = tube([(0.80,-0.08,0.96),(1.15,-1.20,0.25)], r=0.04) | mat("link", color=(0.66, 0.68, 0.70), metallic=0.78, roughness=0.32)
+rocker_fl = tube([(-0.80,-0.08,0.96),(-1.15,-1.20,0.25)], r=0.04) | mat("link", color=(0.66, 0.68, 0.70), metallic=0.78, roughness=0.32)
+rocker_br = tube([(0.80,-0.08,0.96),(1.15,0.62,0.50)], r=0.04) | mat("link", color=(0.66, 0.68, 0.70), metallic=0.78, roughness=0.32)
+rocker_bl = tube([(-0.80,-0.08,0.96),(-1.15,0.62,0.50)], r=0.04) | mat("link", color=(0.66, 0.68, 0.70), metallic=0.78, roughness=0.32)
+bogie_mr = tube([(1.15,0.62,0.50),(1.15,0.22,0.25)], r=0.032) | mat("link", color=(0.62, 0.64, 0.66), metallic=0.78, roughness=0.32)
+bogie_ml = tube([(-1.15,0.62,0.50),(-1.15,0.22,0.25)], r=0.032) | mat("link", color=(0.62, 0.64, 0.66), metallic=0.78, roughness=0.32)
+bogie_rr = tube([(1.15,0.62,0.50),(1.15,1.20,0.25)], r=0.032) | mat("link", color=(0.62, 0.64, 0.66), metallic=0.78, roughness=0.32)
+bogie_rl = tube([(-1.15,0.62,0.50),(-1.15,1.20,0.25)], r=0.032) | mat("link", color=(0.62, 0.64, 0.66), metallic=0.78, roughness=0.32)
+
+steer_fr = cyl(0.055, 0.16, segs=12, axis=z) | move(0.93,-1.20,0.42) | mat("steer", color=(0.50, 0.52, 0.54), metallic=0.7, roughness=0.35)
+steer_fl = cyl(0.055, 0.16, segs=12, axis=z) | move(-0.93,-1.20,0.42) | mat("steer", color=(0.50, 0.52, 0.54), metallic=0.7, roughness=0.35)
+steer_rr = cyl(0.055, 0.16, segs=12, axis=z) | move(0.93,1.20,0.42) | mat("steer", color=(0.50, 0.52, 0.54), metallic=0.7, roughness=0.35)
+steer_rl = cyl(0.055, 0.16, segs=12, axis=z) | move(-0.93,1.20,0.42) | mat("steer", color=(0.50, 0.52, 0.54), metallic=0.7, roughness=0.35)
+
+mast = cyl(0.045, 0.86, segs=16, axis=z) | move(0, -0.52, 1.63) | mat("mast", color=(0.82, 0.83, 0.84), metallic=0.55, roughness=0.35)
+head = box(0.36, 0.20, 0.16) | move(0.02, -0.50, 2.12) | mat("head", color=(0.86, 0.87, 0.88), roughness=0.4)
+cam_l = box(0.08, 0.10, 0.08) | move(-0.10, -0.62, 2.10) | mat("camera", color=(0.05, 0.05, 0.06), roughness=0.25)
+cam_r = box(0.08, 0.10, 0.08) | move(0.12, -0.62, 2.10) | mat("camera", color=(0.05, 0.05, 0.06), roughness=0.25)
+chemcam = cyl(0.055, 0.12, segs=16, axis=y) | move(-0.20, -0.52, 2.16) | mat("camera", color=(0.08, 0.08, 0.09), roughness=0.3)
+
+rtg = cyl(0.22, 0.50, segs=24, axis=y) | move(0, 1.08, 1.02) | smooth(40) | mat("rtg", color=(0.88, 0.88, 0.86), roughness=0.4)
+_fin = box(0.012, 0.46, 0.16, at=(0, 0, 0.30)) | mat("fin", color=(0.42, 0.44, 0.46), metallic=0.88, roughness=0.3)
+inst(_fin, at=[(0, 1.08, 1.02) for i in range(8)], rot=[(0, i*45, 0) for i in range(8)], name="rtg_fin")
+
+arm_upper = tube([(0.40,-0.72,0.82),(0.48,-1.15,0.52)], r=0.045) | mat("arm", color=(0.72, 0.74, 0.76), metallic=0.72, roughness=0.3)
+arm_lower = tube([(0.48,-1.15,0.52),(-0.02,-1.42,0.40)], r=0.038) | mat("arm", color=(0.70, 0.72, 0.74), metallic=0.72, roughness=0.3)
+turret = cyl(0.10, 0.22, segs=16, axis=x) | move(0.02, -1.48, 0.40) | mat("turret", color=(0.22, 0.23, 0.24), metallic=0.4, roughness=0.45)
+shoulder = cyl(0.07, 0.12, segs=16, axis=x) | move(0.40, -0.72, 0.82) | mat("arm", color=(0.60, 0.62, 0.64), metallic=0.75, roughness=0.3)
+
+haz_fl = box(0.08, 0.06, 0.06) | move(-0.22, -0.80, 0.70) | mat("camera", color=(0.04, 0.04, 0.05), roughness=0.3)
+haz_fr = box(0.08, 0.06, 0.06) | move(0.22, -0.80, 0.70) | mat("camera", color=(0.04, 0.04, 0.05), roughness=0.3)
+haz_rl = box(0.08, 0.06, 0.06) | move(-0.28, 0.68, 0.70) | mat("camera", color=(0.04, 0.04, 0.05), roughness=0.3)
+haz_rr = box(0.08, 0.06, 0.06) | move(0.28, 0.68, 0.70) | mat("camera", color=(0.04, 0.04, 0.05), roughness=0.3)
+uhf = cyl(0.012, 0.32, segs=10, axis=z) | move(-0.48, 0.28, 1.36) | mat("antenna", color=(0.75, 0.76, 0.78), metallic=0.6, roughness=0.35)

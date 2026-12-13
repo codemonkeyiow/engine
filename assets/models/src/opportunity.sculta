@@ -1,0 +1,45 @@
+# MER Opportunity, meters, Z-up. Nose is -Y.
+# Published envelope: 1.6 m long, 2.3 m wide, 1.5 m high. Solar wings, gold WEB.
+# Wheels 0.25 m diameter. Pancam head at the top of the 1.5 m mast.
+
+_wheel = cyl(0.125, 0.16, segs=24, axis=x) | smooth(45) | mat("wheel", color=(0.16, 0.15, 0.14), metallic=0.25, roughness=0.62)
+inst(_wheel, at=[(0.56,-0.50,0.125),(0.56,0.08,0.125),(0.56,0.52,0.125),(-0.56,-0.50,0.125),(-0.56,0.08,0.125),(-0.56,0.52,0.125)], name="wheel")
+_hub = cyl(0.045, 0.20, segs=14, axis=x) | mat("hub", color=(0.62, 0.58, 0.40), metallic=0.7, roughness=0.35)
+inst(_hub, at=[(0.56,-0.50,0.125),(0.56,0.08,0.125),(0.56,0.52,0.125),(-0.56,-0.50,0.125),(-0.56,0.08,0.125),(-0.56,0.52,0.125)], name="hub")
+_cleat = box(0.14, 0.016, 0.018, at=(0, 0, 0.124)) | mat("cleat", color=(0.12, 0.11, 0.10), roughness=0.7)
+inst(_cleat, at=[(0.56,-0.50,0.125) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_fr")
+inst(_cleat, at=[(0.56,0.08,0.125) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_mr")
+inst(_cleat, at=[(0.56,0.52,0.125) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_rr")
+inst(_cleat, at=[(-0.56,-0.50,0.125) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_fl")
+inst(_cleat, at=[(-0.56,0.08,0.125) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_ml")
+inst(_cleat, at=[(-0.56,0.52,0.125) for i in range(8)], rot=[(i*45, 0, 0) for i in range(8)], name="cleat_rl")
+
+web = box(0.78, 0.92, 0.32) | move(0, 0.04, 0.40) | mat("web", color=(0.74, 0.60, 0.30), metallic=0.55, roughness=0.38)
+deck = box(0.96, 1.60, 0.028) | move(0, 0.00, 0.585) | mat("deck", color=(0.78, 0.76, 0.70), roughness=0.45)
+cells = box(0.78, 1.20, 0.012) | move(0, 0.02, 0.606) | mat("cell", color=(0.07, 0.11, 0.20), roughness=0.22, metallic=0.15)
+
+wing_r = box(0.62, 0.88, 0.022) | rot(0, 0, -12) | move(0.76, 0.05, 0.60) | mat("wing", color=(0.80, 0.78, 0.72), roughness=0.45)
+wing_l = box(0.62, 0.88, 0.022) | rot(0, 0, 12) | move(-0.76, 0.05, 0.60) | mat("wing", color=(0.80, 0.78, 0.72), roughness=0.45)
+wing_r_cells = box(0.48, 0.72, 0.01) | rot(0, 0, -12) | move(0.76, 0.05, 0.618) | mat("cell", color=(0.06, 0.10, 0.18), roughness=0.22, metallic=0.15)
+wing_l_cells = box(0.48, 0.72, 0.01) | rot(0, 0, 12) | move(-0.76, 0.05, 0.618) | mat("cell", color=(0.06, 0.10, 0.18), roughness=0.22, metallic=0.15)
+
+rocker_fr = tube([(0.42,-0.05,0.48),(0.56,-0.50,0.125)], r=0.022) | mat("link", color=(0.68, 0.64, 0.48), metallic=0.6, roughness=0.35)
+rocker_fl = tube([(-0.42,-0.05,0.48),(-0.56,-0.50,0.125)], r=0.022) | mat("link", color=(0.68, 0.64, 0.48), metallic=0.6, roughness=0.35)
+rocker_br = tube([(0.42,-0.05,0.48),(0.56,0.28,0.30)], r=0.022) | mat("link", color=(0.68, 0.64, 0.48), metallic=0.6, roughness=0.35)
+rocker_bl = tube([(-0.42,-0.05,0.48),(-0.56,0.28,0.30)], r=0.022) | mat("link", color=(0.68, 0.64, 0.48), metallic=0.6, roughness=0.35)
+bogie_mr = tube([(0.56,0.28,0.30),(0.56,0.08,0.125)], r=0.018) | mat("link", color=(0.66, 0.62, 0.46), metallic=0.6, roughness=0.35)
+bogie_ml = tube([(-0.56,0.28,0.30),(-0.56,0.08,0.125)], r=0.018) | mat("link", color=(0.66, 0.62, 0.46), metallic=0.6, roughness=0.35)
+bogie_rr = tube([(0.56,0.28,0.30),(0.56,0.52,0.125)], r=0.018) | mat("link", color=(0.66, 0.62, 0.46), metallic=0.6, roughness=0.35)
+bogie_rl = tube([(-0.56,0.28,0.30),(-0.56,0.52,0.125)], r=0.018) | mat("link", color=(0.66, 0.62, 0.46), metallic=0.6, roughness=0.35)
+
+mast = cyl(0.028, 0.86, segs=14, axis=z) | move(0, -0.52, 1.05) | mat("mast", color=(0.82, 0.80, 0.74), metallic=0.45, roughness=0.4)
+bar = box(0.30, 0.07, 0.06) | move(0, -0.50, 1.47) | mat("mast", color=(0.84, 0.82, 0.76), roughness=0.4)
+eye_l = sphere(0.038) | move(-0.11, -0.55, 1.47) | mat("camera", color=(0.05, 0.05, 0.06), roughness=0.2)
+eye_r = sphere(0.038) | move(0.11, -0.55, 1.47) | mat("camera", color=(0.05, 0.05, 0.06), roughness=0.2)
+
+dish = revolve([(0.0,0.0),(0.14,0.035),(0.14,0.048),(0.02,0.012),(0.0,0.008)], segs=28) | move(0.18, 0.46, 0.64) | mat("dish", color=(0.92, 0.92, 0.90), roughness=0.35)
+dish_mast = cyl(0.012, 0.10, segs=10, axis=z) | move(0.18, 0.46, 0.62) | mat("mast", color=(0.7, 0.7, 0.68), metallic=0.5, roughness=0.4)
+
+arm = tube([(0.22,-0.42,0.42),(0.10,-0.78,0.28)], r=0.02) | mat("arm", color=(0.70, 0.66, 0.48), metallic=0.55, roughness=0.4)
+turret = box(0.10, 0.08, 0.08) | move(0.06, -0.82, 0.26) | mat("turret", color=(0.25, 0.24, 0.22), roughness=0.45)
+sundial = cyl(0.04, 0.015, segs=16, axis=z) | move(-0.22, 0.15, 0.61) | mat("sundial", color=(0.9, 0.9, 0.88), roughness=0.5)

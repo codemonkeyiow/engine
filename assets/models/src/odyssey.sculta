@@ -1,0 +1,29 @@
+# 2001 Mars Odyssey, meters, Z-up.
+# Bus 2.6 m wide (X), 2.2 m long (Y), 1.7 m tall (Z).
+# One three-panel solar wing on +X. Far bus face to wing tip is 5.7 m.
+# Panel area is 3 * 1.00 * 2.34 = 7.02 m².
+# GRS boom is 6.0 m on -X. High-gain dish is 1.3 m across.
+
+bus = box(2.60, 2.20, 1.70) | mat("bus", color=(0.76, 0.64, 0.38), metallic=0.22, roughness=0.48)
+deck = box(2.40, 2.00, 0.06) | move(0, 0, 0.88) | mat("deck", color=(0.70, 0.66, 0.50), roughness=0.5)
+
+panel_a = box(1.00, 2.34, 0.04) | move(1.82, 0, 0.40) | mat("panel", color=(0.78, 0.76, 0.70), roughness=0.4)
+panel_b = box(1.00, 2.34, 0.04) | move(2.86, 0, 0.40) | mat("panel", color=(0.78, 0.76, 0.70), roughness=0.4)
+panel_c = box(1.00, 2.34, 0.04) | move(3.90, 0, 0.40) | mat("panel", color=(0.78, 0.76, 0.70), roughness=0.4)
+cell_a = box(0.90, 2.16, 0.01) | move(1.82, 0, 0.428) | mat("cell", color=(0.06, 0.10, 0.20), roughness=0.22, metallic=0.15)
+cell_b = box(0.90, 2.16, 0.01) | move(2.86, 0, 0.428) | mat("cell", color=(0.06, 0.10, 0.20), roughness=0.22, metallic=0.15)
+cell_c = box(0.90, 2.16, 0.01) | move(3.90, 0, 0.428) | mat("cell", color=(0.06, 0.10, 0.20), roughness=0.22, metallic=0.15)
+yoke = box(0.18, 0.30, 0.08) | move(1.38, 0, 0.40) | mat("yoke", color=(0.55, 0.56, 0.58), metallic=0.65, roughness=0.35)
+
+boom = tube([(-1.30, 0.15, 0.35),(-7.30, 0.15, 0.35)], r=0.03) | mat("boom", color=(0.72, 0.73, 0.74), metallic=0.45, roughness=0.4)
+grs = box(0.60, 0.53, 0.47) | move(-7.65, 0.15, 0.40) | mat("grs", color=(0.86, 0.86, 0.84), roughness=0.4)
+grs_cap = box(0.08, 0.40, 0.34) | move(-7.98, 0.15, 0.40) | mat("grs_cap", color=(0.75, 0.62, 0.32), metallic=0.3, roughness=0.45)
+
+mast = tube([(0.90, -0.85, -0.55),(1.45, -1.55, 0.15)], r=0.04) | mat("mast", color=(0.62, 0.64, 0.66), metallic=0.6, roughness=0.35)
+dish = revolve([(0.0,0.0),(0.65,0.12),(0.65,0.16),(0.06,0.04),(0.0,0.03)], segs=40) | move(1.45, -1.55, 0.20) | smooth(35) | mat("dish", color=(0.92, 0.92, 0.90), roughness=0.36)
+horn = box(0.04, 0.04, 0.09) | move(1.45, -1.55, 0.32) | mat("horn", color=(0.55, 0.56, 0.58), metallic=0.5, roughness=0.4)
+
+themis = box(0.42, 0.32, 0.28) | move(-0.15, 0.35, -0.98) | mat("themis", color=(0.25, 0.26, 0.28), metallic=0.3, roughness=0.45)
+hend = box(0.30, 0.24, 0.24) | move(0.55, 0.40, 0.98) | mat("hend", color=(0.45, 0.47, 0.50), roughness=0.4)
+ns = box(0.17, 0.31, 0.14) | move(-0.40, -0.35, 0.96) | mat("ns", color=(0.50, 0.52, 0.54), roughness=0.4)
+uhf = cyl(0.06, 0.08, segs=12, axis=z) | move(0.15, -0.55, 0.96) | mat("uhf", color=(0.2, 0.2, 0.22), roughness=0.4)

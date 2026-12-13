@@ -1,0 +1,9 @@
+[
+  {
+    "name": "GCC 16",
+    "compilers": {
+      "C": "/usr/bin/gcc",
+      "CXX": "/usr/bin/g++"
+    }
+  }
+]

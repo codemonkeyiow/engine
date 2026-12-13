@@ -1,0 +1,16 @@
+# CMake build tree. EnTT is fetched into here.
+/build/
+
+# Blender backup copies. The .blend itself stays.
+*.blend1
+*.blend2
+
+# Local editor session state
+.claude/
+.cursor/
+
+# Caches and machine-local CMake presets
+.cache/
+CMakeUserPresets.json
+*.user
+

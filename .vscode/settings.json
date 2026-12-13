@@ -1,0 +1,40 @@
+{
+  "cmake.sourceDirectory": "${workspaceFolder}",
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.generator": "Unix Makefiles",
+  "cmake.preferredGenerators": ["Unix Makefiles"],
+  "cmake.buildType": "Debug",
+  "cmake.configureOnOpen": true,
+  "cmake.buildBeforeRun": true,
+  "cmake.environment": {
+    "__GLX_VENDOR_LIBRARY_NAME": "nvidia"
+  },
+  "cmake.debugConfig": {
+    "cwd": "${workspaceFolder}",
+    "MIMode": "gdb",
+    "miDebuggerPath": "/usr/bin/gdb",
+    "environment": [
+      {
+        "name": "__GLX_VENDOR_LIBRARY_NAME",
+        "value": "nvidia"
+      }
+    ]
+  },
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "C_Cpp.default.cppStandard": "c++20",
+  "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
+  "C_Cpp.default.compilerPath": "/usr/bin/g++",
+  "clangd.path": "/usr/bin/clangd",
+  "clangd.checkUpdates": false,
+  "clangd.arguments": [
+    "--compile-commands-dir=${workspaceFolder}/build",
+    "--background-index",
+    "--clang-tidy=0",
+    "--header-insertion=never",
+    "--query-driver=/usr/bin/c++,/usr/bin/g++,/usr/bin/gcc"
+  ],
+  "terminal.integrated.env.linux": {
+    "__GLX_VENDOR_LIBRARY_NAME": "nvidia"
+  }
+}
