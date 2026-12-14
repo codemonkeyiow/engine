@@ -33,6 +33,8 @@ struct Session {
     GameView view{GameView::Orbit};
     entt::entity profile{entt::null};
     entt::entity controlling{entt::null};
+    // Landmark whose card is open in the rover closeup. Null when none is open.
+    entt::entity artefact{entt::null};
     ControlTool tool{ControlTool::Route};
     Route draft{};
     // Green (beamed) tail points staged for removal. They stay on the route until Space.

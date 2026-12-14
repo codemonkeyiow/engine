@@ -20,6 +20,12 @@ FetchContent_MakeAvailable(entt)
 add_executable(engine
   src/main.cpp
   src/scene.cpp
+  src/sim.cpp
+  src/orders.cpp
+  src/hud.cpp
+  src/orbit_view.cpp
+  src/control_view.cpp
+  src/fleet_test.cpp
   src/systems.cpp
   src/worlds.cpp
   src/chart.cpp

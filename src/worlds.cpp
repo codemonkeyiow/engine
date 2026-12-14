@@ -262,16 +262,18 @@ int FirstPad(int world) {
 
 bool WorldHasPad(int world) { return FirstPad(world) >= 0; }
 
-entt::entity Commission(entt::registry &world, Session &session, int padIndex, bool rover, int dest, double elapsed) {
-    if (padIndex < 0 || padIndex >= static_cast<int>(kPads.size())) return entt::null;
+Commissioned Commission(entt::registry &world, int padIndex, bool rover, int dest, double elapsed, int built) {
+    Commissioned out;
+    out.built = built;
+    if (padIndex < 0 || padIndex >= static_cast<int>(kPads.size())) return out;
     const Pad &pad = kPads[static_cast<std::size_t>(padIndex)];
-    if (!pad.live) return entt::null;
+    if (!pad.live) return out;
     const TransferQuote quote = QuoteTransfer(pad.world, dest, rover);
     if (!quote.ok) {
-        session.message = quote.note;
-        return entt::null;
+        out.message = quote.note;
+        return out;
     }
-    const int serial = ++session.built;
+    const int serial = ++out.built;
     const auto entity = world.create();
     const std::string name = (rover ? "Rover " : "Sat ") + std::to_string(serial);
     const Color palette[] = {{242, 196, 90, 255}, {120, 210, 230, 255}, {190, 150, 230, 255}, {150, 200, 170, 255},
@@ -279,7 +281,6 @@ entt::entity Commission(entt::registry &world, Session &session, int padIndex, b
     world.emplace<Name>(entity, Name{name});
     world.emplace<Kind>(entity, Kind{rover ? CraftKind::Rover : CraftKind::Satellite, palette[serial % 5]});
     world.emplace<Around>(entity, Around{pad.world});
-    world.emplace<Pose>(entity);
     world.emplace<Stores>(entity, Stores{100.0f, 100.0f, 100.0f, 100.0f});
     world.emplace<ActiveOrder>(entity);
     world.emplace<PendingOrder>(entity);
@@ -295,19 +296,21 @@ entt::entity Commission(entt::registry &world, Session &session, int padIndex, b
         const float lon = pad.lonDeg * (PI / 180.0f);
         GiveSurface(world, entity, pad.world, lat, lon);
         world.get<ActiveOrder>(entity).status = "On the pad";
-        session.message = name + " is on the pad at " + pad.name + ".";
-        return entity;
+        out.message = name + " is on the pad at " + pad.name + ".";
+        out.craft = entity;
+        return out;
     }
     if (pad.world == dest) {
         if (rover) {
             world.destroy(entity);
-            session.message = "A rover stays on the pad. Pick the same world.";
-            return entt::null;
+            out.message = "A rover stays on the pad. Pick the same world.";
+            return out;
         }
         GiveOrbit(world, entity, dest, static_cast<float>(quote.capture));
         world.get<ActiveOrder>(entity).status = "In orbit";
-        session.message = name + " is in orbit of " + std::string(WorldAt(dest).name) + ".";
-        return entity;
+        out.message = name + " is in orbit of " + std::string(WorldAt(dest).name) + ".";
+        out.craft = entity;
+        return out;
     }
     Transit trip;
     trip.from = pad.world;
@@ -318,8 +321,9 @@ entt::entity Commission(entt::registry &world, Session &session, int padIndex, b
     trip.rover = rover;
     world.emplace<Transit>(entity, trip);
     world.get<ActiveOrder>(entity).status = "In transit";
-    session.message = name + " is bound for " + std::string(WorldAt(dest).name) + ".";
-    return entity;
+    out.message = name + " is bound for " + std::string(WorldAt(dest).name) + ".";
+    out.craft = entity;
+    return out;
 }
 
 void AdvanceTransits(entt::registry &world, double elapsed) {
@@ -381,9 +385,8 @@ bool WorldSelfTest(std::string &error) {
     }
 
     entt::registry world;
-    Session session;
     const int padIndex = FirstPad(kWorldMars);
-    const entt::entity craft = Commission(world, session, padIndex, false, kWorldEarth, 0.0);
+    const entt::entity craft = Commission(world, padIndex, false, kWorldEarth, 0.0, 0).craft;
     if (craft == entt::null || !world.all_of<Transit>(craft)) {
         error = "commission did not start a transit";
         return false;

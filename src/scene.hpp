@@ -25,12 +25,15 @@ struct SceneAssets {
     Model mro{};
     Model odyssey{};
     Model yard{};
+    Model rock{};
+    Model find{};
     bool curiosityReady{false};
     bool opportunityReady{false};
     bool sojournerReady{false};
     bool mroReady{false};
     bool odysseyReady{false};
     bool yardReady{false};
+    bool artefactsReady{false};
     YardMap yardMap{};
 };
 

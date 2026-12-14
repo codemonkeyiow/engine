@@ -46,7 +46,7 @@ int main() {
 
         AdvanceClock(world, session, clock, frame);
         if (session.view == GameView::Debug) UpdateFlyCameras(world, frame);
-        else HandleGameInput(world, session, clock);
+        else HandleGameInput(world, session, clock, assets);
 
         BeginDrawing();
         if (session.view == GameView::Debug) DrawDebug(world, clock);

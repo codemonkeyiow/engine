@@ -5,7 +5,7 @@
 // at the origin in the geo.hpp frame. The solar map uses a separate schematic
 // and never shares those coordinates: a float cannot hold an AU and a rover.
 
-#include "session.hpp"
+#include "components.hpp"
 
 #include <entt/entt.hpp>
 
@@ -81,6 +81,13 @@ const std::vector<Pad> &Pads();
 int FirstPad(int world);
 bool WorldHasPad(int world);
 
-entt::entity Commission(entt::registry &world, Session &session, int padIndex, bool rover, int dest, double elapsed);
+// The launch screen writes the message and the serial onto the session.
+struct Commissioned {
+    entt::entity craft{entt::null};
+    std::string message;
+    int built{0};
+};
+
+Commissioned Commission(entt::registry &world, int padIndex, bool rover, int dest, double elapsed, int built);
 void AdvanceTransits(entt::registry &world, double elapsed);
 bool WorldSelfTest(std::string &error);

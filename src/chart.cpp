@@ -366,9 +366,11 @@ void HandleLaunchInput(entt::registry &world, Session &session, Clock &clock) {
             session.message = live.note;
             return;
         }
-        const entt::entity craft = Commission(world, session, session.launchSite, session.launchPayload != 0,
-                                              session.launchDest, clock.elapsed);
-        if (craft != entt::null) session.view = GameView::System;
+        const Commissioned made = Commission(world, session.launchSite, session.launchPayload != 0, session.launchDest,
+                                             clock.elapsed, session.built);
+        session.built = made.built;
+        if (made.craft != entt::null || !made.message.empty()) session.message = made.message;
+        if (made.craft != entt::null) session.view = GameView::System;
     };
     if (IsKeyPressed(KEY_SPACE)) commit();
 

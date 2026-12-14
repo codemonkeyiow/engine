@@ -1,5 +1,6 @@
 #pragma once
 
+#include "session.hpp"
 #include "worlds.hpp"
 
 void EnterWorld(const entt::registry &world, Session &session, int id);

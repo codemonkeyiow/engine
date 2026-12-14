@@ -5,14 +5,6 @@
 #include <string>
 #include <vector>
 
-// Pose is an entity's world transform. Rotation is degrees, XYZ.
-// Named Pose because raylib already defines Transform.
-struct Pose {
-    Vector3 position{0.0f, 0.0f, 0.0f};
-    Vector3 rotation{0.0f, 0.0f, 0.0f};
-    Vector3 scale{1.0f, 1.0f, 1.0f};
-};
-
 // MeshRenderer draws a raylib model. When ownsTextures is false, the albedo
 // texture is shared and must be cleared before UnloadModel.
 struct MeshRenderer {
@@ -21,12 +13,11 @@ struct MeshRenderer {
     bool ownsTextures{true};
 };
 
-struct Spinner {
-    float degreesPerSecond{25.0f};
-};
-
-// FlyControl is the developer camera. Yaw and pitch are radians.
+// FlyControl is the developer camera. Position is meters in the planet frame.
+// Yaw and pitch are radians. Raylib already defines Transform, so the camera
+// keeps its place here instead of on a second transform component.
 struct FlyControl {
+    Vector3 position{0.0f, 0.0f, 0.0f};
     float yaw{0.0f};
     float pitch{-0.25f};
     float walkSpeed{800000.0f};
@@ -152,6 +143,8 @@ struct Transit {
 
 struct Landmark {
     std::string name;
+    // Shown on the closeup card when the mesh is clicked.
+    std::string note;
     int world{0};
     float lat{0.0f};
     float lon{0.0f};
